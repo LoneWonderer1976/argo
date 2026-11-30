@@ -188,6 +188,33 @@
     "words": "Go out on your bike {bar} times this week"
    },
    "vetoed_on": null
+  },
+  "2026-11-30": {
+   "approved_on": null,
+   "by": "draw",
+   "proposed_on": "2026-11-30",
+   "reward": {
+    "cap_pence": 500,
+    "key": "double_it",
+    "type": "target_x",
+    "value": 2,
+    "words": ""
+   },
+   "rolls": 0,
+   "status": "proposed",
+   "target": {
+    "bar": 6,
+    "counted": "one",
+    "key": "cycle_one_ride",
+    "metric": "miles",
+    "range": [
+     6,
+     12
+    ],
+    "sports": "cycle",
+    "words": "One ride of {bar} miles or more"
+   },
+   "vetoed_on": null
   }
  }
 }
