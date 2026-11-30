@@ -190,7 +190,7 @@
    "vetoed_on": null
   },
   "2026-11-30": {
-   "approved_on": null,
+   "approved_on": "2026-11-30",
    "by": "draw",
    "proposed_on": "2026-11-30",
    "reward": {
@@ -201,7 +201,7 @@
     "words": ""
    },
    "rolls": 0,
-   "status": "proposed",
+   "status": "live",
    "target": {
     "bar": 6,
     "counted": "one",
