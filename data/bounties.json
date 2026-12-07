@@ -215,6 +215,33 @@
     "words": "One ride of {bar} miles or more"
    },
    "vetoed_on": null
+  },
+  "2026-12-07": {
+   "approved_on": null,
+   "by": "draw",
+   "proposed_on": "2026-12-07",
+   "reward": {
+    "cap_pence": null,
+    "key": "cash_bonus",
+    "type": "fixed",
+    "value": 100,
+    "words": ""
+   },
+   "rolls": 0,
+   "status": "proposed",
+   "target": {
+    "bar": 4,
+    "counted": "week",
+    "key": "active_days",
+    "metric": "days",
+    "range": [
+     2,
+     4
+    ],
+    "sports": "any",
+    "words": "Get out on {bar} different days this week"
+   },
+   "vetoed_on": null
   }
  }
 }
