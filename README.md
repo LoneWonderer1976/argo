@@ -47,7 +47,7 @@ Steps count from the same day (`STEPS_START`): 50p per 10,000, gross, every day,
   rate, an unscored sport), the eggs found, the week's money and the running total owed.
 - **Pay:** reply to the email (or comment on the issue) with **paid** — the week is marked paid,
   the issue closes, his page moves it from *owed* to *paid*. **paid all** settles every unpaid week
-  up to that one. A word after it (**paid cash**) is kept as a note.
+  up to that one, and closes their statements too. A word after it (**paid cash**) is kept as a note.
 - **Strike:** reply **strike `<id>` the reason** (ids are in the statement's table) and the
   activity earns nothing, with the reason shown on his page; **unstrike `<id>`** undoes it. Then **paid**.
 - The *pay* workflow (Actions tab → *pay* → Run workflow) does the same from a form, if you prefer.

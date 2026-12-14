@@ -45,6 +45,8 @@ jobs:
           grep -v '^CLOSE$' reply.txt > answer.md
           gh issue comment "$N" --body-file answer.md
           if grep -qx 'CLOSE' reply.txt; then gh issue close "$N"; fi
+          # "paid all" paid the older weeks too: their statements close with this one
+          if grep -qx 'CLOSE' reply.txt; then bash .github/close-paid-statements.sh "$N"; fi
 
   bounty:
     if: >-

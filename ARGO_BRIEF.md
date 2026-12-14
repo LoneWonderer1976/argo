@@ -447,6 +447,14 @@ bounty, so a broken statement fails Monday's statement run loudly once, not ever
 sent by hand with `--week` is sent again whatever exists; a hand run without one now sends nothing
 twice.
 
+**Paid all closes the older statements too** (the same morning, Ben: *"Yes, close them"*). A
+reply of **paid all** marked every unpaid week up to its own paid, but only the issue it was
+written on closed, so 30 Nov - 6 Dec's statement (#24) would have stayed open on GitHub though
+paid. Now after any paid reply `.github/close-paid-statements.sh` closes every other open
+statement whose `argo-week` the ledger says is paid, with a comment naming the reply that settled
+it; a week still owed stays open. Dry-run against the live issues: nothing paid, nothing closed;
+with both weeks marked paid, a reply on either closes the other.
+
 ## Not built, deliberately
 
 - **Screen time.** Ben: *"or possibly screentime or both"*. Points are the currency; a second
