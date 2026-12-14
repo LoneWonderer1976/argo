@@ -242,6 +242,33 @@
     "words": "Get out on {bar} different days this week"
    },
    "vetoed_on": null
+  },
+  "2026-12-14": {
+   "approved_on": null,
+   "by": "draw",
+   "proposed_on": "2026-12-14",
+   "reward": {
+    "cap_pence": 500,
+    "key": "week_boost",
+    "type": "week_x",
+    "value": 1.5,
+    "words": ""
+   },
+   "rolls": 0,
+   "status": "proposed",
+   "target": {
+    "bar": 10,
+    "counted": "one",
+    "key": "cycle_one_ride",
+    "metric": "miles",
+    "range": [
+     6,
+     12
+    ],
+    "sports": "cycle",
+    "words": "One ride of {bar} miles or more"
+   },
+   "vetoed_on": null
   }
  }
 }
