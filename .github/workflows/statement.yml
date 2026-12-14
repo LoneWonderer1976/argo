@@ -38,14 +38,12 @@ jobs:
           git add data docs
           git diff --cached --quiet || git commit -m "sync before the statement" -q
           git push
-      - name: open the statement issue
+      - name: open the statement issue, if the hourly sync has not opened it already
         env:
           GH_TOKEN: "${{ github.token }}"
           PAGE_URL: "${{ vars.PAGE_URL }}"
-        run: |
-          TITLE=$(python -m argo.statement --issue-file body.md ${{ inputs.week && format('--week {0}', inputs.week) || '' }})
-          if [ -z "$TITLE" ]; then exit 0; fi        # that week is already paid: nothing to send
-          gh issue create --title "$TITLE" --body-file body.md
+          WEEK: "${{ inputs.week }}"
+        run: bash .github/send-statement.sh $WEEK
       - name: and an email, if SMTP is set up
         if: ${{ env.SMTP_USER != '' }}
         env:

@@ -1,5 +1,6 @@
 # Hourly: fetch new activities from Garmin, re-score, publish the page. Commits only when something changed.
-# And this week's bounty, if Monday's statement run has not drawn it (.github/propose-bounty.sh).
+# And last week's statement and this week's bounty, if Monday's statement run has not done them
+# (.github/send-statement.sh, .github/propose-bounty.sh): GitHub runs that one hours late.
 name: sync
 on:
   schedule:
@@ -32,6 +33,11 @@ jobs:
           git add data docs
           git diff --cached --quiet && echo "nothing new" || git commit -m "sync $(date -u +'%Y-%m-%d %H:%M')" -q
           git push
+      - name: last week's statement, if Monday's statement run has not opened it
+        # only after a good sync, so a Sunday-evening walk is on it; a Garmin outage waits an hour
+        continue-on-error: true    # a broken statement fails Monday's statement run loudly once, not every hour
+        env: { GH_TOKEN: "${{ github.token }}", PAGE_URL: "${{ vars.PAGE_URL }}" }
+        run: bash .github/send-statement.sh
       - name: this week's bounty, if Monday's statement run has not drawn it
         if: ${{ !cancelled() }}    # a Garmin outage must not cost him his bounty
         continue-on-error: true    # a broken menu fails Monday's statement run loudly once, not every hour

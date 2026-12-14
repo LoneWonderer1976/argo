@@ -42,8 +42,8 @@ Steps count from the same day (`STEPS_START`): 50p per 10,000, gross, every day,
 
 - Monday to Sunday, UK time. The scheme opens on `SCHEME_START` (rates.py); nothing before it counts
   (it is on his page as history, earning nothing).
-- **Sunday night**, just after midnight (so the week is over), a statement issue opens and GitHub
-  emails it to you: every activity, its points, anything flagged (implausible speed, no heart
+- **Sunday night**, just after midnight (so the week is over: the first hourly sync after it, or
+  Monday's statement run if that comes first), a statement issue opens and GitHub emails it to you: every activity, its points, anything flagged (implausible speed, no heart
   rate, an unscored sport), the eggs found, the week's money and the running total owed.
 - **Pay:** reply to the email (or comment on the issue) with **paid** — the week is marked paid,
   the issue closes, his page moves it from *owed* to *paid*. **paid all** settles every unpaid week

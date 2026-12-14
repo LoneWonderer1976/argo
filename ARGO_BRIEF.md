@@ -430,6 +430,23 @@ Sunday evening, keeps one definition of a finished week. The 13-mile bounty Ben 
 it has none, so a Monday cannot pass without one (Ben: *"make sure each monday always has a new
 bounty"*).
 
+## The statement from the hourly sync too (14/12/2026)
+
+Ben, Monday 14/12 at 07:53 UTC: *"no argo payment email received"*. The statement run is
+GitHub's own schedule, Monday 00:17 UTC, and GitHub had run it five to eight hours late every
+Monday (05:59 on 2 Nov, 08:18 on 30 Nov, 08:06 on 7 Dec); on 14/12 it had not run at all by
+07:53. The hourly sync had already drawn the week's bounty, as it was taught to on 19/10, so the
+bounty came and the statement did not. Now the statement goes out the same way:
+`.github/send-statement.sh` opens the last completed week's statement unless an issue carrying its
+`argo-week` marker exists (any state), and both statement.yml and every hourly sync call it, so it
+comes at the first :37 after midnight. The check reads the issue LIST, not GitHub search, whose
+index lags behind an issue opened a minute before by the other caller; the two queue on
+`argo-data`, so they never run at once. The sync sends it only after a good Garmin sync (a Sunday
+evening walk must be on it), so an outage waits an hour; it is `continue-on-error` like the
+bounty, so a broken statement fails Monday's statement run loudly once, not every hour. A week
+sent by hand with `--week` is sent again whatever exists; a hand run without one now sends nothing
+twice.
+
 ## Not built, deliberately
 
 - **Screen time.** Ben: *"or possibly screentime or both"*. Points are the currency; a second
