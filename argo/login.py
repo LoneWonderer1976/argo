@@ -10,8 +10,10 @@ Asks for the account's email and password (and the MFA code if the account has o
   3. fetches everything since SCHEME_START locally as well, so `python -m argo.score --print`
      shows the ledger straight away.
 
-Ben types the credentials; nothing stores them. The tokens last about a year -- when the Action
-starts failing with an authentication error, run this again.
+Ben types the credentials; nothing stores them. The tokens stay alive as long as each sync puts
+Garmin's refreshed ones back into the secret (ARGO_SECRETS_TOKEN -- README, "Keeping the login
+alive"); without that, the 20/09/2026 login stopped on 14/12. When the Action fails with "Garmin
+login expired" (a password change, say), run this again.
 """
 import getpass
 import os

@@ -22,7 +22,10 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
       - name: sync from Garmin
-        env: { GARMINTOKENS: "${{ secrets.GARMINTOKENS }}", ALL: "${{ inputs.all }}" }
+        env:
+          GARMINTOKENS: "${{ secrets.GARMINTOKENS }}"
+          GARMINTOKENS_OUT: "${{ runner.temp }}/garmintokens.json"   # outside the checkout: never committed
+          ALL: "${{ inputs.all }}"
         run: python -m argo.sync $([ "$ALL" = "true" ] && echo --all)
       - name: score and build the page
         run: python -m argo.score --print
@@ -43,3 +46,13 @@ jobs:
         continue-on-error: true    # a broken menu fails Monday's statement run loudly once, not every hour
         env: { GH_TOKEN: "${{ github.token }}" }
         run: bash .github/propose-bounty.sh
+      # Garmin hands out new tokens as the old ones age; put them back so the secret never goes stale
+      # (the 20/09 login, never written back, stopped on 14/12). Last, and even after a failed step, so a
+      # refresh is kept and a problem here never holds up the page. GITHUB_TOKEN cannot write secrets:
+      # this needs ARGO_SECRETS_TOKEN (README, "Keeping the login alive"). statement.yml does the same.
+      - name: save the refreshed Garmin login
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: "${{ secrets.ARGO_SECRETS_TOKEN }}"
+          TOKENS: "${{ runner.temp }}/garmintokens.json"
+        run: bash .github/save-garmin-login.sh

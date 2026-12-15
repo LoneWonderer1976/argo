@@ -455,6 +455,33 @@ statement whose `argo-week` the ledger says is paid, with a comment naming the r
 it; a week still owed stays open. Dry-run against the live issues: nothing paid, nothing closed;
 with both weeks marked paid, a reply on either closes the other.
 
+## The login that stopped (15/12/2026)
+
+Ben, 15/12, a screenshot: every hourly sync failed since 17:37 UTC on 14/12 (16:37 was the last
+good one), `token rejected (HTTP 401)`. Same code, same garminconnect (0.3.22) on both sides of
+the break. Garmin answered the refresh with `invalid_grant: Invalid refresh token`, for the
+secret and for the copy cached on the PC (last refreshed 29/09) alike. The `GARMINTOKENS` secret
+still held the tokens from the 20/09 login: garminconnect refreshes them in memory each run, but
+nothing wrote them back, so every run started again from the first refresh token until Garmin
+stopped taking it, twelve weeks later. Atlas met the same on 03/12 (ten weeks) and was fixed on
+05/12; this is that fix, ported. "The tokens last about a year" was true of the old garth tokens,
+not of these.
+
+Now `argo.sync` writes the refreshed tokens to `GARMINTOKENS_OUT` (in the runner's temp, outside
+the checkout) whenever they changed, even after a failure part-way, and both workflows that sync
+(sync.yml, statement.yml) end with `.github/save-garmin-login.sh`, which puts them back into the
+secret with `ARGO_SECRETS_TOKEN`, a fine-grained token that can only write this repo's secrets.
+An actions cache would need no extra token, but the repo is public and a fork's pull request can
+read the cache. The two workflows share `argo-data`, so a write-back never races the next run. A
+refused login now ends the run with one *Garmin login expired* line naming `python -m argo.login`.
+The log line says whether Garmin renewed the refresh token itself or only the access token: the
+first refresh after the new login settles whether a write-back keeps it alive for good, or only
+the access token renews and a re-login is due every few months whatever we do.
+
+Nothing is lost while the login is down: the next good run asks Garmin from the day before the
+newest stored activity, so his activities since 14/12 come in then. The week's statement (#26,
+7-13 Dec) had already gone out at 07:55 on 14/12.
+
 ## Not built, deliberately
 
 - **Screen time.** Ben: *"or possibly screentime or both"*. Points are the currency; a second

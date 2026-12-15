@@ -27,7 +27,8 @@ reply of **paid** settles the week. The data is JSON in this repo, so every paym
    ```bash
    python -m argo.login
    ```
-   The tokens last about a year; when the *sync* Action starts failing to log in, run it again.
+   When the *sync* Action fails with **Garmin login expired**, run it again.
+4. **Let the sync keep the login alive**, once — see *Keeping the login alive* below.
 
 Then open `https://<you>.github.io/argo/` on his phone and *Add to Home Screen*.
 
@@ -105,6 +106,30 @@ real-world treat you hand over yourself).
 - **The form**, Actions → *bounty* → *Run workflow*, takes the same lines as a reply.
   `python -m argo.bounty` on the PC shows this week's and next week's bounties and the menu, with
   how often each line's lowest bar would have been hit.
+
+## Keeping the login alive
+
+The `GARMINTOKENS` secret holds Garmin's tokens, and Garmin hands out fresh ones as they age.
+Each sync puts the fresh ones back into the secret. That needs one more secret, because the
+Action's own token cannot write secrets. Without it, the 20 September login stopped working on
+14 December (Atlas's did the same on 3 December).
+
+1. GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** →
+   Generate new token. Name it *argo secrets*, the longest expiry offered, **Repository access:
+   Only select repositories → argo**, **Permissions → Repositories → Secrets: Read and write**
+   (nothing else). Copy the token.
+2. Store it in the repo (paste the token when asked):
+   ```bash
+   gh secret set ARGO_SECRETS_TOKEN -R LoneWonderer1976/argo
+   ```
+
+When something goes wrong, the *sync* run says which:
+
+- **Garmin login expired**: Garmin refused the tokens (a password change, say). Run
+  `python -m argo.login` again.
+- **Garmin login not saved** (a warning): `ARGO_SECRETS_TOKEN` is missing.
+- the *save the refreshed Garmin login* step fails: `ARGO_SECRETS_TOKEN` has expired. Make a new
+  one as above.
 
 ## A sync on the hour — cron-job.org
 

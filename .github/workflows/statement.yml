@@ -27,7 +27,9 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
       - name: sync from Garmin first, so a Sunday-afternoon ride is on the statement
-        env: { GARMINTOKENS: "${{ secrets.GARMINTOKENS }}" }
+        env:
+          GARMINTOKENS: "${{ secrets.GARMINTOKENS }}"
+          GARMINTOKENS_OUT: "${{ runner.temp }}/garmintokens.json"   # outside the checkout: never committed
         run: python -m argo.sync
       - name: score and build the page
         run: python -m argo.score
@@ -54,6 +56,12 @@ jobs:
           PAGE_URL: "${{ vars.PAGE_URL }}"
           PAY_URL: "${{ github.server_url }}/${{ github.repository }}/issues"
         run: python -m argo.statement ${{ inputs.week && format('--week {0}', inputs.week) || '' }}
+      - name: save the refreshed Garmin login     # as sync.yml does: the secret must never go stale
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: "${{ secrets.ARGO_SECRETS_TOKEN }}"
+          TOKENS: "${{ runner.temp }}/garmintokens.json"
+        run: bash .github/save-garmin-login.sh
 
   # Then this week's bounty -- the week starting that morning -- drawn from Ben's menu and opened as its
   # own issue (ARGO_BRIEF "Bounties"). Nothing reaches Thomas's page until Ben replies "approve"
