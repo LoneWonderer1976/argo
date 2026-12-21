@@ -269,6 +269,33 @@
     "words": "One ride of {bar} miles or more"
    },
    "vetoed_on": null
+  },
+  "2026-12-21": {
+   "approved_on": null,
+   "by": "draw",
+   "proposed_on": "2026-12-21",
+   "reward": {
+    "cap_pence": 500,
+    "key": "double_it",
+    "type": "target_x",
+    "value": 2,
+    "words": ""
+   },
+   "rolls": 0,
+   "status": "proposed",
+   "target": {
+    "bar": 2,
+    "counted": "week",
+    "key": "two_sports",
+    "metric": "sports",
+    "range": [
+     2,
+     2
+    ],
+    "sports": "any",
+    "words": "Do {bar} different sports this week"
+   },
+   "vetoed_on": null
   }
  }
 }
