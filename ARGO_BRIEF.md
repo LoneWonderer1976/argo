@@ -384,7 +384,10 @@ hours, every run a success); GitHub runs a free account's scheduled jobs when it
 chose an outside clock: **cron-job.org calls the sync workflow's `workflow_dispatch` hourly**
 at :37, with a fine-grained token that can start Argo's workflows and do nothing else. The token
 lives at cron-job.org, never in the repo. GitHub's own `cron` stays as a backup; the shared
-`argo-data` concurrency group queues a clash rather than running two at once. Not more often
+`argo-data` concurrency group queues a clash rather than running two at once. Queuing alone is not
+enough: a run checks out the commit its event was stamped with, so one queued behind another
+pushed onto a stale base and was rejected (21/12/2026: an `approve` on the bounty, 17 s after a
+`paid`, was lost). Every checkout that pushes takes the branch's head (`ref: github.ref_name`). Not more often
 than hourly: a run is ~11 s but bills a whole minute, plus the Pages deploy when data changed,
 against the private repo's 2,000 free minutes a month (every 30 minutes would sit at the limit),
 and Garmin's unofficial API is known to throttle accounts polled hard. The steps are in README,
